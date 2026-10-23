@@ -25,7 +25,7 @@ require 'kickstart.plugins.treesitter'
 -- require 'kickstart.plugins.indent_line'
 -- require 'kickstart.plugins.lint'
 -- require 'kickstart.plugins.autopairs'
-   require 'kickstart.plugins.neo-tree'
+require 'kickstart.plugins.neo-tree'
 
 -- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`.
 --
@@ -40,5 +40,6 @@ require 'kickstart.plugins.treesitter'
 -- require 'custom.plugins.colorscheme'
 -- require 'custom.plugins.ui'
 -- require 'custom.plugins.git'
+require 'custom.plugins.claudecode'
 
 -- vim: ts=2 sts=2 sw=2 et
