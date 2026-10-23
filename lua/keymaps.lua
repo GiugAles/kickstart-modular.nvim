@@ -72,4 +72,16 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function() vim.hl.on_yank() end,
 })
 
+-- Reload buffers changed on disk, e.g. by Claude Code in a terminal split.
+--  'autoread' is on by default but only acts when a check runs, and FocusGained
+--  never fires while the editing happens inside Neovim's own terminal.
+--  See `:help 'autoread'` and `:help :checktime`
+vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'TermLeave', 'CursorHold', 'CursorHoldI' }, {
+  desc = 'Reload buffers changed outside Neovim',
+  group = vim.api.nvim_create_augroup('custom-autoread', { clear = true }),
+  callback = function()
+    if vim.fn.getcmdwintype() == '' then vim.cmd.checktime() end
+  end,
+})
+
 -- vim: ts=2 sts=2 sw=2 et
